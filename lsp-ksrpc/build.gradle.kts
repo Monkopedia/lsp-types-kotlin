@@ -82,6 +82,12 @@ kotlin {
         }
         jvmTest.dependencies {
             implementation(libs.lsp4j)
+            // lsp4j.jsonrpc asks for gson as the range [2.9.1,3.0). A range can only be
+            // resolved by listing gson's maven-metadata.xml from Central, live, on every
+            // fresh CI runner, and a 429 there has failed the nightly (#201). A strict
+            // pin (the catalog's `gson` version is `strictly`) satisfies the range
+            // without that lookup. Test-only: not published.
+            implementation(libs.gson)
             // WireBranchRecorder enumerates sealed unions from Kotlin metadata
             // (`KClass.sealedSubclasses`): main is compiled to Java 11 bytecode, which
             // carries no `PermittedSubclasses` attribute for the JDK API to read.
