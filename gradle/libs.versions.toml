@@ -9,6 +9,8 @@ ktlint = "14.2.0"
 vanniktech = "0.37.0"
 license = "0.16.1"
 lsp4j = "1.0.0"
+# Strict, test-only pin; see lsp-ksrpc/build.gradle.kts jvmTest (#201).
+gson = { strictly = "2.15.0" }
 ktor = "3.5.2"
 kover = "0.9.9"
 
@@ -24,6 +26,7 @@ ksrpc-sockets = { module = "com.monkopedia.ksrpc:ksrpc-sockets", version.ref = "
 dokka-base = { module = "org.jetbrains.dokka:dokka-base", version.ref = "dokka" }
 dokka-gradle = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
 lsp4j = { module = "org.eclipse.lsp4j:org.eclipse.lsp4j", version.ref = "lsp4j" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 ktor-network = { module = "io.ktor:ktor-network", version.ref = "ktor" }
 
 [bundles]
